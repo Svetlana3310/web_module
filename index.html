@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Портал управління екіпажем судна</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+    <header class="hero">
+        <div class="overlay">
+            <h1>Портал управління екіпажем судна</h1>
+            <p>Облік кваліфікацій, рейсів та контрактів моряків</p>
+            <nav>
+                <a href="#qual">Кваліфікації</a>
+                <a href="#voyages">Рейси</a>
+                <a href="#contracts">Контракти</a>
+                <button class="btn-secondary" type="button" data-open-admin>Увійти як адміністратор</button>
+                <button class="btn-primary admin-only hidden" type="button" data-open-modal>Додати моряка</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="about">
+            <h2>Про портал</h2>
+            <p>
+                Система створена для ефективного керування персоналом судна.
+                Вона дозволяє зберігати відомості про сертифікати та кваліфікацію моряків,
+                історію рейсів і діючі контракти.
+            </p>
+            <ul>
+                <li>Перегляд профілів екіпажу;</li>
+                <li>Контроль чинності документів;</li>
+                <li>Ведення журналу рейсів;</li>
+                <li>Архів укладених контрактів.</li>
+            </ul>
+        </section>
+
+        <section id="qual" class="card">
+            <img src="img/training.jpg" alt="Навчання екіпажу" />
+            <div class="card-text">
+                <h2>Кваліфікації</h2>
+                <p>
+                    База сертифікатів і курсів, необхідних для посад на судні.
+                    Кожен моряк має власний перелік документів із датами чинності.
+                </p>
+                <button type="button" class="tag" data-open="profile">Переглянути приклад профілю</button>
+            </div>
+        </section>
+
+        <section id="voyages" class="card reverse">
+            <div class="slider" id="voyage-slider" aria-label="Слайдер рейсів">
+                <div class="slides">
+                    <div class="slide"><img src="img/ship.jpg" alt="Корабель у морі"></div>
+                    <div class="slide"><img src="img/crew.jpg" alt="Екіпаж на палубі"></div>
+                    <div class="slide"><img src="img/training.jpg" alt="Тренування екіпажу"></div>
+                    <div class="slide"><img src="img/contract.jpg" alt="Підписання контракту"></div>
+                </div>
+                <button class="nav prev" aria-label="Попередній слайд">‹</button>
+                <button class="nav next" aria-label="Наступний слайд">›</button>
+                <div class="dots" aria-label="Навігація слайдера"></div>
+            </div>
+            <div class="card-text">
+                <h2>Рейси</h2>
+                <p>
+                    Архів виконаних рейсів із маршрутами, тривалістю та складом екіпажу.
+                    Також доступне планування наступних виходів у море.
+                </p>
+                <button type="button" class="tag" data-open="voyage-list">Переглянути список рейсів</button>
+            </div>
+        </section>
+
+        <section id="contracts" class="card">
+            <img src="img/contract.jpg" alt="Підписання контракту" />
+            <div class="card-text">
+                <h2>Контракти</h2>
+                <p>
+                    Зберігання умов найму, ставок та термінів дії угод.
+                    Перегляд історії контрактів для кожного моряка.
+                </p>
+                <button type="button" class="tag" data-open="contract-archive">Перейти до архіву контрактів</button>
+            </div>
+        </section>
+
+        <section id="profile" class="anchor-section collapsible hidden">
+            <h2>Приклад профілю моряка</h2>
+            <p><strong>ПІБ:</strong> Іван Петренко</p>
+            <ul>
+                <li>STCW Basic Safety Training — дійсний до 2026-08-15</li>
+                <li>Advanced Fire Fighting — дійсний до 2027-02-01</li>
+                <li>Medical First Aid — дійсний до 2026-11-30</li>
+            </ul>
+            <p>
+                Контакт адміністратора: <a href="mailto:crew.admin@example.com">crew.admin@example.com</a> ·
+                <a href="tel:+380441234567">+38 (044) 123-45-67</a>
+            </p>
+            <p class="backlink"><a href="#top">↑ Назад нагору</a></p>
+        </section>
+
+        <section id="voyage-list" class="anchor-section collapsible hidden">
+            <h2>Список рейсів (приклад)</h2>
+            <ol>
+                <li>MV Sea Star — Одеса → Гамбург — 45 діб — склад екіпажу: 18</li>
+                <li>MV Blue Line — Констанца → Роттердам — 32 доби — склад екіпажу: 16</li>
+                <li>MV Baltic Wind — Гдиня → Копенгаген — 12 діб — склад екіпажу: 14</li>
+            </ol>
+            <p>
+                Корисні посилання:
+                <a target="_blank" rel="noopener" href="https://www.marinetraffic.com/">MarineTraffic</a>,
+                <a target="_blank" rel="noopener" href="https://imo.org">IMO</a>
+            </p>
+            <p class="backlink"><a href="#top">↑ Назад нагору</a></p>
+        </section>
+
+        <section id="contract-archive" class="anchor-section collapsible hidden">
+            <h2>Архів контрактів (приклад)</h2>
+            <ul id="contractsOutput">
+                <li>Контракт №2025-014 — Петренко І. — 6 місяців — ставка 120$/доба</li>
+                <li>Контракт №2024-233 — Іванова О. — 4 місяці — ставка 95$/доба</li>
+                <li>Контракт №2024-117 — Коваль М. — 3 місяці — ставка 80$/доба</li>
+            </ul>
+            <p class="backlink"><a href="#top">↑ Назад нагору</a></p>
+        </section>
+
+        <section id="crew-list" class="anchor-section admin-only hidden">
+            <h2>Додані моряки (результат форми)</h2>
+            <ul id="crewOutput"></ul>
+        </section>
+    </main>
+
+    <div class="modal hidden" id="crewModal" aria-hidden="true">
+        <div class="modal__overlay" data-close-modal></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <header class="modal__header">
+                <h3 id="modalTitle">Картка моряка</h3>
+                <button class="modal__close" type="button" title="Закрити" data-close-modal>&times;</button>
+            </header>
+
+            <form id="crewForm" novalidate>
+                <fieldset style="border:none; padding:0 0 10px 0; margin:0 0 10px 0;">
+                    <label style="display:block; font-weight:600; margin-bottom:6px;">
+                        Обрати існуючого для редагування/видалення
+                        <select id="existingCrew" style="margin-top:6px; width:100%; padding:9px 10px; border-radius:8px; border:1px solid #cfd8e3;">
+                            <option value="">— Оберіть моряка —</option>
+                        </select>
+                    </label>
+                </fieldset>
+
+                <div class="grid-2">
+                    <label>
+                        ПІБ
+                        <input type="text" name="fullName" placeholder="Прізвище Ім’я" required />
+                        <small class="error-msg"></small>
+                    </label>
+                    <label>
+                        Посада
+                        <select name="position" required>
+                            <option value="">— Оберіть —</option>
+                            <option>Капітан</option>
+                            <option>Старпом</option>
+                            <option>Механік</option>
+                            <option>Матрос</option>
+                        </select>
+                        <small class="error-msg"></small>
+                    </label>
+                    <label>
+                        Email
+                        <input type="email" name="email" placeholder="name@example.com" required />
+                        <small class="error-msg"></small>
+                    </label>
+                    <label>
+                        Телефон (+380…)
+                        <input type="tel" name="phone" placeholder="+380XXXXXXXXX" required />
+                        <small class="error-msg"></small>
+                    </label>
+                    <label>
+                        Початок контракту
+                        <input type="date" name="startDate" required />
+                        <small class="error-msg"></small>
+                    </label>
+                    <label>
+                        Тривалість (міс.)
+                        <input type="number" name="duration" min="1" max="12" placeholder="1–12" required />
+                        <small class="error-msg"></small>
+                    </label>
+                    <label>
+                        № сертифіката
+                        <input type="text" name="certId" placeholder="STCW-XXXX" required />
+                        <small class="error-msg"></small>
+                    </label>
+                    <label>
+                        Сертифікат дійсний до
+                        <input type="date" name="certValidTo" required />
+                        <small class="error-msg"></small>
+                    </label>
+                </div>
+
+                <footer class="modal__footer" style="gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn-secondary" data-close-modal>Скасувати</button>
+                    <span style="flex:1 1 auto"></span>
+                    <button type="submit" class="btn-primary" id="btnCreate">Зберегти (новий)</button>
+                    <button type="button" class="btn-primary admin-only" id="btnUpdate" disabled>Оновити</button>
+                    <button type="button" class="btn-secondary admin-only" id="btnDelete" disabled>Видалити</button>
+                </footer>
+
+                <p id="formSuccess" class="success hidden">Операція виконана успішно.</p>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal hidden" id="adminModal" aria-hidden="true">
+        <div class="modal__overlay" data-close-admin></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+            <header class="modal__header">
+                <h3 id="adminTitle">Вхід адміністратора</h3>
+                <button class="modal__close" type="button" title="Закрити" data-close-admin>&times;</button>
+            </header>
+            <form id="adminForm">
+                <label>
+                    Пароль
+                    <input type="password" name="pwd" placeholder="Введіть пароль" required />
+                    <small id="adminError" class="error-msg"></small>
+                </label>
+                <footer class="modal__footer">
+                    <button type="button" class="btn-secondary" data-close-admin>Скасувати</button>
+                    <button type="submit" class="btn-primary">Увійти</button>
+                </footer>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Crew Management Portal</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="jquery.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>

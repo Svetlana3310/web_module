@@ -1,0 +1,314 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>React SPA — Список записів (CRUD)</title>
+
+    <style>
+        :root {
+            --c1: #0b3364;
+            --c2: #114c9d;
+            --bg: #f6f8fc;
+            --txt: #1f2937;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Segoe UI, Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--txt);
+        }
+
+        .wrap {
+            max-width: 920px;
+            margin: 40px auto;
+            padding: 0 16px;
+        }
+
+        h1 {
+            color: var(--c1);
+            margin: 0 0 10px;
+        }
+
+        p.lead {
+            margin: 0 0 22px;
+            color: #425266;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,.08);
+            padding: 20px;
+        }
+
+        form.add {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .add input {
+            flex: 1 1 auto;
+            padding: 10px 12px;
+            border: 1px solid #cfd8e3;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 10px;
+            padding: 10px 14px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: var(--c1);
+            color: #fff;
+        }
+
+            .btn-primary:hover {
+                background: var(--c2);
+            }
+
+        .btn-ghost {
+            background: #e9eef7;
+            color: var(--c1);
+        }
+
+            .btn-ghost:hover {
+                background: #d7e3ff;
+            }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .item {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #e6ebf3;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+            .item input[type="text"] {
+                flex: 1 1 auto;
+                padding: 8px 10px;
+                border: 1px solid #cfd8e3;
+                border-radius: 8px;
+                font-size: 14px;
+            }
+
+            .item .text {
+                flex: 1 1 auto;
+            }
+
+            .item .actions {
+                display: flex;
+                gap: 6px;
+            }
+
+        .empty {
+            text-align: center;
+            color: #6b7280;
+            padding: 20px 0;
+        }
+
+        .muted {
+            color: #6b7280;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <h1>React SPA — список записів</h1>
+        <p class="lead">Можна <b>додавати</b>, <b>редагувати</b> та <b>видаляти</b> записи (базовий CRUD).</p>
+
+        <div id="root" class="card"></div>
+
+        <p class="muted">
+            Порада: подвійний клік по запису також переводить його у режим редагування. Enter — зберегти, Esc — скасувати.
+        </p>
+    </div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        /** Окремий елемент списку */
+        function Item({ item, onStartEdit, onChangeEdit, onSaveEdit, onCancelEdit, onDelete }) {
+          return (
+            <li className="item">
+              {item.editing ? (
+                <>
+                  <input
+                    type="text"
+                    value={item.draft}
+                    onChange={(e) => onChangeEdit(item.id, e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') onSaveEdit(item.id);
+                      if (e.key === 'Escape') onCancelEdit(item.id);
+                    }}
+                    autoFocus
+                    aria-label="Редагувати текст запису"
+                  />
+                  <div className="actions">
+                    <button type="button" className="btn btn-primary" onClick={() => onSaveEdit(item.id)}>
+                      Зберегти
+                    </button>
+                    <button type="button" className="btn btn-ghost" onClick={() => onCancelEdit(item.id)}>
+                      Скасувати
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div
+                    className="text"
+                    title="Подвійний клік — редагувати"
+                    onDoubleClick={() => onStartEdit(item.id)}
+                  >
+                    {item.text}
+                  </div>
+                  <div className="actions">
+                    <button type="button" className="btn btn-ghost" onClick={() => onStartEdit(item.id)}>
+                      Редагувати
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => onDelete(item.id)}
+                      aria-label="Видалити"
+                      title="Видалити"
+                    >
+                      Видалити
+                    </button>
+                  </div>
+                </>
+              )}
+            </li>
+          );
+        }
+
+        function App() {
+          // Демодані
+          const [items, setItems] = useState([
+            { id: 1, text: 'Підготувати перелік рейсів на сезон', editing: false, draft: '' },
+            { id: 2, text: 'Оновити сертифікати екіпажу', editing: false, draft: '' },
+          ]);
+          const [newText, setNewText] = useState('');
+
+          const addItem = (e) => {
+            e.preventDefault();
+            const text = newText.trim();
+            if (!text) return;
+
+            const next = {
+              id: Date.now(),
+              text,
+              editing: false,
+              draft: ''
+            };
+            setItems(prev => [next, ...prev]);
+            setNewText('');
+          };
+
+          // Почати редагування
+          const startEdit = (id) => {
+            setItems(prev =>
+              prev.map(it => it.id === id ? { ...it, editing: true, draft: it.text } : it)
+            );
+          };
+
+          // Змінюємо текст у чернетці
+          const changeEdit = (id, value) => {
+            setItems(prev =>
+              prev.map(it => it.id === id ? { ...it, draft: value } : it)
+            );
+          };
+
+          // Зберегти зміни
+          const saveEdit = (id) => {
+            setItems(prev =>
+              prev.map(it => {
+                if (it.id !== id) return it;
+                const text = (it.draft || '').trim();
+                if (!text) return { ...it, editing: false, draft: '' }; // порожній — просто вихід з редагування
+                return { ...it, text, editing: false, draft: '' };
+              })
+            );
+          };
+
+          // Скасувати редагування
+          const cancelEdit = (id) => {
+            setItems(prev =>
+              prev.map(it => it.id === id ? { ...it, editing: false, draft: '' } : it)
+            );
+          };
+
+          // Видалити запис
+          const deleteItem = (id) => {
+            setItems(prev => prev.filter(it => it.id !== id));
+          };
+
+          return (
+            <>
+              {/* Додавання нового запису */}
+              <form className="add" onSubmit={addItem}>
+                <input
+                  type="text"
+                  placeholder="Новий запис…"
+                  value={newText}
+                  onChange={(e) => setNewText(e.target.value)}
+                  aria-label="Новий запис"
+                />
+                <button className="btn btn-primary" type="submit">Додати</button>
+              </form>
+
+              {/* Список */}
+              {items.length === 0 ? (
+                <div className="empty">Поки немає записів.</div>
+              ) : (
+                <ul className="list">
+                  {items.map(item => (
+                    <Item
+                      key={item.id}
+                      item={item}
+                      onStartEdit={startEdit}
+                      onChangeEdit={changeEdit}
+                      onSaveEdit={saveEdit}
+                      onCancelEdit={cancelEdit}
+                      onDelete={deleteItem}
+                    />
+                  ))}
+                </ul>
+              )}
+            </>
+          );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
